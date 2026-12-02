@@ -4,6 +4,7 @@ import numpy as np
 from skimage.metrics import structural_similarity as ssim
 import matplotlib.pyplot as plt
 from PIL import Image
+from s3_storage import upload_image_to_s3
 
 def load_image(uploaded_file):
     image = Image.open(uploaded_file)
@@ -508,8 +509,31 @@ denomination = st.selectbox("Select Denomination of Note", ["500", "2000"])
 uploaded_file = st.file_uploader("Upload a currency note image", type=["jpg", "png", "jpeg"])
 
 
+
 if uploaded_file is not None:
-    image = load_image(uploaded_file)
+
+    from io import BytesIO
+
+    # Read image data into memory
+    image_bytes = uploaded_file.getvalue()
+
+    # Upload image to AWS S3
+    try:
+        s3_file = BytesIO(image_bytes)
+        s3_file.name = uploaded_file.name
+
+        result = upload_image_to_s3(s3_file)
+
+        st.success("Image securely uploaded to AWS S3!")
+        st.write("S3 Object Key:", result["key"])
+
+    except Exception as error:
+        st.error(f"S3 upload failed: {error}")
+
+    # Load image for existing detection process
+    image = load_image(BytesIO(image_bytes))
+
+
     st.image(image, caption="Uploaded Image", use_column_width=True)
     
     test_img = cv2.resize(image, (1165,455))
