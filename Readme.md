@@ -63,7 +63,7 @@ Uploaded images are assigned unique object keys to avoid filename conflicts.
 ### 1. Clone the repository
 
 ```bash
-git clone https://github.com/Aditi31kapil/Fake-Currency-Detection.git
+https://github.com/salonisngh/Fake_Currency_Detection.git
 cd Fake-Currency-Detection
 ```
 
