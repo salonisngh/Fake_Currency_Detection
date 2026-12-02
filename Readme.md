@@ -49,6 +49,7 @@ The project uses Amazon S3 for cloud-based image storage.
 - Storage folder: `currency-images/`
 
 Uploaded images are assigned unique object keys to avoid filename conflicts.
+![alt text](<mermaid-diagram (2).png>)
 
 ### Security Configuration
 
